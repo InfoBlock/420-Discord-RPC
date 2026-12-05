@@ -79,6 +79,8 @@ When **(Diagnostic Log (app.log)** is enabled in the tray menu (or `"DiagnosticL
 %LocalAppData%\420-clan-rpc\app.log
 ```
 
+Logs automatically rotate to `app.log.old` once `app.log` reaches 1 MB (`1024 * 1024` bytes).
+
 | Key                     | Type | State | Description                                                                        |
 |-------------------------|------|-------|------------------------------------------------------------------------------------|
 | **JoinDiscordButton**   | bool | true  | Attaches the Join 420 Clan button to your Discord activity.                        |
