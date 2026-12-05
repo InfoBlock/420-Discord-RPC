@@ -1,6 +1,4 @@
-## [1.1.9] - 2026-12-05
+## [1.2.1] - 2026-12-05
 
-### Added
-- Added automatic 1 MB log rotation (`RotateLogIfNeeded()`) in `WriteDiagnosticLog()` so `%LocalAppData%\420-clan-rpc\app.log` rotates to `app.log.old` when reaching `MaxLogBytes`.
-- Added progressive Discord RPC reconnect backoff (`15s` -> `30s` -> `60s` -> `120s`) when disconnected, resetting immediately on `OnReady` or manual **Refresh Presence**.
-- Added **Copy Status Summary** (`BuildStatusSummary()` and `CopyStatusSummaryToClipboard()`) in the tray menu to copy current runtime, update, rate-limit, and file-path diagnostics to the clipboard.
+### Hinzugefügt
+- **Konfiguration zurücksetzen** (`ResetConfigToDefaults()`) im Tray-Menü ergänzt, um `config.json` nach einer Sicherheitsabfrage auf die Standardwerte zurückzusetzen, die Tray-Anzeige zu aktualisieren und den Rich-Presence-Zustand neu anzuwenden.
