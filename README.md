@@ -12,10 +12,11 @@ A lightweight, single-instance Windows system tray utility built with **.NET 10*
 ## Features
 
 - **Discord Rich Presence:** Displays clan status details, state text, optional **Join 420 Clan** button, and either server creation elapsed time (`2026-08-24T18:58:00+02:00`) or current session elapsed time.
-- **System Tray Controls:** Toggle Rich Presence, force a presence refresh, toggle the invite button, switch elapsed time mode, toggle auto-updates, toggle **Start with Windows**, open the config folder, or check for updates manually.
+- **Smart RPC Reconnect Backoff:** Steps reconnect intervals progressively (`15s` -> `30s` -> `60s` -> `120s`) while disconnected and resets on `OnReady` or **Refresh Presence**, pushing updates every `30s` once connected.
+- **System Tray Controls:** Toggle Rich Presence, force a presence refresh, toggle the invite button, switch elapsed time mode, toggle auto-updates, toggle **Start with Windows**, open the config folder, copy a status summary to the clipboard, or check for updates manually.
 - **Single-Instance Guard:** Uses a named mutex (`Local\420ClanRpc_SingleInstance_Mutex`) so only one instance runs at a time.
 - **Self-Updating & Asset Normalization:** Checks `https://api.github.com/repos/InfoBlock/420-discord-rpc/releases/latest` for `420.Clan.exe`, verifies download size and optional SHA-256 digest, replaces/outputs `420 Clan.exe`, and cleans up legacy `420-clan-rpc.exe` binaries during restart.
-- **Rate-Limit Backoff & Diagnostics:** Respects GitHub API rate limits (`403` / `429`) until reset and supports opt-in diagnostic logging to `%LocalAppData%\420-clan-rpc\app.log`.
+- **Rate-Limit Backoff & Rotating Diagnostics:** Respects GitHub API rate limits (`403` / `429`) until reset and supports opt-in diagnostic logging to `%LocalAppData%\420-clan-rpc\app.log` with automatic 1 MB rotation to `app.log.old`.
 
 ---
 
