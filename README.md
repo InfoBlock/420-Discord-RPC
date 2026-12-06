@@ -5,135 +5,54 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=white)](#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A lightweight, single-instance Windows system tray utility built with **.NET 10** and **Windows Forms** that displays custom **420 Clan** Discord Rich Presence (`420 Clan.exe`).
+Ein leichtgewichtiges Windows-System-Tray-Tool auf Basis von **.NET 10 (Windows Forms)** und `DiscordRPC`, um die Discord Rich Presence für den **420 Clan** dauerhaft, stabil und komfortabel im Hintergrund zu verwalten.
 
----
+## Funktionen
 
-## Features
+* **Discord Rich Presence:** Zeigt die Clan-Präsenz mit `Details`, `State`, Clan-Asset (`420_clan`), Versionshinweis im `LargeImageText` sowie optionalem **Discord-Beitreten-Button** (`420 Clan beitreten`) an.
+* **Zeitstempel-Modi:** Wechselbar zwischen der Zeit seit Server-Gründung (24. August 2026, 18:58 Uhr MESZ) und der aktuellen Sitzungsdauer.
+* **Smart-RPC-Reconnect-Backoff:** Bei Verbindungsabbrüchen oder Fehlern wird automatisch mit gestaffelten Intervallen (`15s`, `30s`, `60s`, `120s`) neu verbunden, während im verbundenen Zustand regelmäßig (`30s`) aktualisiert wird.
+* **Single-Instance-Schutz:** Verhindert über einen Named Mutex das versehentliche mehrfache Starten der Anwendung.
+* **Automatische & manuelle Updates:** Prüft beim Start und stündlich auf neue GitHub-Releases (`InfoBlock/420-discord-rpc`). Bei deaktivierten Auto-Updates erscheint ein direkter Hinweis im Menü (`Update verfügbar (<Tag>) – Jetzt installieren`), um das Update bei Bedarf gezielt anzustoßen.
+* **Rate-Limit-Schutz:** Erkennt GitHub-API-Rate-Limits (`429` bzw. `403` mit `X-RateLimit-Remaining: 0` / `Retry-After`) und pausiert weitere Anfragen bis zum Reset-Zeitpunkt.
+* **Konfiguration & Wartung:** Speichert Einstellungen in `%LocalAppData%\420-clan-rpc\config.json` und bietet Funktionen zum Öffnen des Konfigurationsordners, Kopieren einer Statusübersicht in die Zwischenablage sowie Zurücksetzen der Konfiguration auf Standardwerte.
+* **Diagnoseprotokoll (`app.log`):** Optionales Logging mit automatischer Rotation ab **1 MB** nach `app.log.old`, direktem **Protokolldatei öffnen** inklusive Größenanzeige im Menü sowie **Protokolldatei leeren** (inklusive Backup).
 
-- **Discord Rich Presence:** Displays clan status details, state text, optional **Join 420 Clan** button, and either server creation elapsed time (`2026-08-24T18:58:00+02:00`) or current session elapsed time.
-- **Smart RPC Reconnect Backoff:** Steps reconnect intervals progressively (`15s` -> `30s` -> `60s` -> `120s`) while disconnected and resets on `OnReady` or **Refresh Presence**, pushing updates every `30s` once connected.
-- **System Tray Controls:** Toggle Rich Presence, force a presence refresh, toggle the invite button, switch elapsed time mode, toggle auto-updates, toggle **Start with Windows**, open the config folder, copy a status summary to the clipboard, or check for updates manually.
-- **Single-Instance Guard:** Uses a named mutex (`Local\420ClanRpc_SingleInstance_Mutex`) so only one instance runs at a time.
-- **Self-Updating & Asset Normalization:** Checks `https://api.github.com/repos/InfoBlock/420-discord-rpc/releases/latest` for `420.Clan.exe`, verifies download size and optional SHA-256 digest, replaces/outputs `420 Clan.exe`, and cleans up legacy `420-clan-rpc.exe` binaries during restart.
-- **Rate-Limit Backoff & Rotating Diagnostics:** Respects GitHub API rate limits (`403` / `429`) until reset and supports opt-in diagnostic logging to `%LocalAppData%\420-clan-rpc\app.log` with automatic 1 MB rotation to `app.log.old`.
+## Tray-Menü im Überblick
 
----
+* **Version / Status:** Zeigt die aktuelle Programmversion sowie den Verbindungsstatus (`Verbunden`, `Getrennt`, `Deaktiviert`, `Aktualisierung läuft...`).
+* **Programmiert von InfoBlock / 420 Clan Discord öffnen:** Öffnet die jeweiligen Links im Standardbrowser.
+* **Rich Presence aktivieren / deaktivieren:** Schaltet die Discord-Präsenz ein oder aus und speichert den Zustand in `config.json`.
+* **Presence aktualisieren:** Erzwingt einen frischen Verbindungsaufbau bzw. eine Aktualisierung des Status.
+* **Discord-Beitreten-Button:** Aktiviert oder deaktiviert den Einladungs-Button in der Rich Presence.
+* **Sitzungsdauer anzeigen:** Schaltet zwischen Sitzungsdauer und Server-Alter um.
+* **Automatische Updates:** Steuert, ob neue Releases automatisch heruntergeladen und installiert werden.
+* **Diagnoseprotokoll (app.log):** Aktiviert oder deaktiviert das Schreiben von Diagnoseeinträgen.
+* **Mit Windows starten:** Richtet den Autostart über `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` ein oder entfernt ihn.
+* **Konfigurationsordner öffnen:** Öffnet `%LocalAppData%\420-clan-rpc` im Windows-Explorer.
+* **Protokolldatei öffnen (<Größe>):** Öffnet `app.log` (sofern vorhanden) und zeigt die aktuelle Protokollgröße direkt im Menü an.
+* **Protokolldatei leeren:** Leert `app.log` und löscht ein vorhandenes `app.log.old` nach Sicherheitsabfrage.
+* **Konfiguration zurücksetzen:** Setzt `config.json` nach Rückfrage auf die Standardwerte zurück.
+* **Statusübersicht kopieren:** Kopiert einen kompakten System- und Statusbericht in die Zwischenablage.
+* **Nach Updates suchen / Update verfügbar (<Tag>) – Jetzt installieren:** Startet die Update-Prüfung oder installiert ein bereitstehendes Update.
+* **Beenden:** Löscht die Presence sauber, gibt Ressourcen frei und beendet das Programm.
 
-## Installation
+## Speicherorte
 
-1. Go to the [**Releases**](https://github.com/InfoBlock/420-discord-rpc/releases/latest) page.
-2. Download **`420 Clan.exe`**.
-3. Move `420 Clan.exe` to a permanent folder (for example, `C:\Users\<YourName>\Apps\420-clan-rpc\`).
-4. Double-click `420 Clan.exe` to launch it in your Windows system tray.
-5. *(Optional)* Right-click the tray icon and enable **Start with Windows**.
+* **Konfiguration:** `%LocalAppData%\420-clan-rpc\config.json`
+* **Diagnoseprotokoll:** `%LocalAppData%\420-clan-rpc\app.log` (Backup bei Rotation: `app.log.old`)
 
-> **Note:** `420 Clan.exe` is published as a self-contained single-file Windows x64 executable—no separate .NET runtime installation is required.
+## Fehlerbehebung
 
----
+### Status bleibt auf „Getrennt“
+* **Discord-Desktop-App prüfen:** Stelle sicher, dass der offizielle Discord-Desktop-Client läuft und nicht nur Discord im Browser geöffnet ist.
+* **Neuverbindung anstoßen:** Klicke im Tray-Menü auf **Presence aktualisieren**, um den Reconnect-Backoff zurückzusetzen und einen neuen Verbindungsversuch zu starten.
+* **Protokoll prüfen:** Aktiviere **Diagnoseprotokoll (app.log)**, warte auf den nächsten Verbindungsversuch und öffne die Datei über **Protokolldatei öffnen** im Tray-Menü.
 
-## System Tray Menu
+### GitHub-Rate-Limit aktiv oder Update schlägt fehl
+* **Rate-Limit abwarten:** Bei zu vielen API-Anfragen pausiert die automatische Suche bis zum Reset-Zeitpunkt. Mit **Statusübersicht kopieren** kannst du den aktuellen Rate-Limit-Status (`GitHub-Rate-Limit-Reset`) einsehen.
+* **Verbindung und Release prüfen:** Prüfe deine Internetverbindung und stelle sicher, dass im aktuellen GitHub-Release unter `InfoBlock/420-discord-rpc` das Asset `420.Clan.exe` vorhanden ist.
 
-Right-click the **420 Clan Rich Presence** icon in the Windows system tray to access:
-
-| Menu Item | Description |
-| :--- | :--- |
-| **Version: vX.Y.Z** | Displays the currently running executable version. |
-| **Status: ...** | Shows live connection state (`Connected`, `Disconnected`, `Disabled`, or `Updating...`). |
-| **Coded by InfoBlock** | Opens [github.com/InfoBlock](https://github.com/InfoBlock) in your default browser. |
-| **Open 420 Clan Discord** | Opens the official **420 Clan** Discord invite link. |
-| **Enable / Disable Rich Presence** | Toggles Discord Rich Presence on or off and saves your choice. |
-| **Refresh Presence** | Forces a fresh Discord IPC handshake and pushes your presence immediately. |
-| **Join Discord Button** | Shows or hides the **Join 420 Clan** button on your Discord profile card. |
-| **Session Elapsed Time** | Switches the elapsed timer between **Session Start** (`true`) and **Clan Founding Date** (`false`). |
-| **Auto Updates** | Enables or pauses automatic downloading and installation of newer GitHub Releases. |
-| **Start with Windows** | Adds or removes the `420ClanRpc` startup entry in `HKCU\...\Run`. |
-| **Open Config Folder** | Opens `%LocalAppData%\420-clan-rpc` in Windows Explorer. |
-| **Check for Updates** | Manually checks GitHub Releases for a newer version with tray balloon feedback. |
-| **Close** | Clears Rich Presence, disposes the IPC client, and exits cleanly. |
-
----
-
-## Configuration
-
-User preferences are saved automatically in:
-
-```text
-%LocalAppData%\420-clan-rpc\config.json
-```
-
-Default Configuration
-```json
-{
-  "JoinDiscordButton": true,
-  "RichPresenceEnabled": true,
-  "UseSessionTimestamp": false,
-  "AutoUpdateEnabled": true,
-  "DiagnosticLogging": false
-}
-```
-
-When **(Diagnostic Log (app.log)** is enabled in the tray menu (or `"DiagnosticLogging: true` in `config.json`, timestamped logs are written to:
-
-```text
-%LocalAppData%\420-clan-rpc\app.log
-```
-
-Logs automatically rotate to `app.log.old` once `app.log` reaches 1 MB (`1024 * 1024` bytes).
-
-| Key                     | Type | State | Description                                                                        |
-|-------------------------|------|-------|------------------------------------------------------------------------------------|
-| **JoinDiscordButton**   | bool | true  | Attaches the Join 420 Clan button to your Discord activity.                        |
-| **RichPresenceEnabled** | bool | true  | Controls whether Rich Presence connects and broadcasts on startup.                 |
-| **UseSessionTimestamp** | bool | false | `false` = Clan founding timestamp (`Aug 24, 2026`); `true` = App launch timestamp. |
-| **AutoUpdateEnabled**   | bool | true  | Automatically downloads and installs newer GitHub Releases when available.         |
-
----
-
-## Troubleshooting
-
-### Presence does not appear on Discord:
-- Ensure Discord Desktop (not only the web browser client) is running.
-- Open Discord User Settings → Activity Privacy and verify Display current activity as a status message is enabled.
-- Make sure neither Discord nor 420-clan-rpc.exe is running as Administrator while the other is running as a standard user.
-- Right-click the tray icon and click Refresh Presence.
-
----
-
-## License
-
-This project is licensed under the **[MIT License](https://github.com/InfoBlock/420-Discord-RPC/blob/main/LICENSE)**.
-
----
-
-## Credits
-
-Created and maintained by InfoBlock for the 420 Clan community.
-
----
-
-### `LICENSE`
-
-```text
-MIT License
-
-Copyright (c) 2026 InfoBlock
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+### Konfigurations- oder Protokollprobleme beheben
+* **Einstellungen zurücksetzen:** Nutze **Konfiguration zurücksetzen** im Tray-Menü, um `%LocalAppData%\420-clan-rpc\config.json` nach Rückfrage auf die Standardwerte zurückzusetzen.
+* **Log leeren:** Nutze **Protokolldatei leeren**, um `app.log` und `app.log.old` vor einem neuen Testlauf zu bereinigen.
