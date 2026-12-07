@@ -1,5 +1,7 @@
 # 420 Clan Rich Presence
 
+![](https://infoblock-cdn.netlify.app/assets/logos/420/420%20Clan%20RPC.png)
+
 [![GitHub Release](https://img.shields.io/github/v/release/InfoBlock/420-discord-rpc?display_name=tag&sort=semver)](https://github.com/InfoBlock/420-discord-rpc/releases/latest)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=white)](#installation)
