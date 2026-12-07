@@ -15,13 +15,13 @@ Ein leichtgewichtiges Windows-System-Tray-Tool auf Basis von **.NET 10 (Windows 
 * **Single-Instance-Schutz:** Verhindert über einen Named Mutex das versehentliche mehrfache Starten der Anwendung.
 * **Automatische & manuelle Updates:** Prüft beim Start und stündlich auf neue GitHub-Releases (`InfoBlock/420-discord-rpc`). Bei deaktivierten Auto-Updates erscheint ein direkter Hinweis im Menü (`Update verfügbar (<Tag>) – Jetzt installieren`), um das Update bei Bedarf gezielt anzustoßen.
 * **Rate-Limit-Schutz:** Erkennt GitHub-API-Rate-Limits (`429` bzw. `403` mit `X-RateLimit-Remaining: 0` / `Retry-After`) und pausiert weitere Anfragen bis zum Reset-Zeitpunkt.
-* **Konfiguration & Wartung:** Speichert Einstellungen in `%LocalAppData%\420-clan-rpc\config.json` und bietet Funktionen zum Öffnen des Konfigurationsordners, Kopieren einer Statusübersicht in die Zwischenablage sowie Zurücksetzen der Konfiguration auf Standardwerte.
+* **Konfiguration & Wartung:** Speichert Einstellungen in `%LocalAppData%\420-clan-rpc\config.json` und bietet Funktionen zum direkten Öffnen von Ordner und `config.json`, Kopieren einer Statusübersicht in die Zwischenablage sowie Zurücksetzen der Konfiguration auf Standardwerte.
 * **Diagnoseprotokoll (`app.log`):** Optionales Logging mit automatischer Rotation ab **1 MB** nach `app.log.old`, direktem **Protokolldatei öffnen** inklusive Größenanzeige im Menü sowie **Protokolldatei leeren** (inklusive Backup).
 
 ## Tray-Menü im Überblick
 
 * **Version / Status:** Zeigt die aktuelle Programmversion sowie den Verbindungsstatus (`Verbunden`, `Getrennt`, `Deaktiviert`, `Aktualisierung läuft...`).
-* **Programmiert von InfoBlock / 420 Clan Discord öffnen:** Öffnet die jeweiligen Links im Standardbrowser.
+* **Programmiert von InfoBlock / 420 Clan Discord öffnen / Release-Notes öffnen:** Öffnet das GitHub-Profil, den Discord-Invite oder die GitHub-Release-Seite zur aktuellen Version im Standardbrowser.
 * **Rich Presence aktivieren / deaktivieren:** Schaltet die Discord-Präsenz ein oder aus und speichert den Zustand in `config.json`.
 * **Presence aktualisieren:** Erzwingt einen frischen Verbindungsaufbau bzw. eine Aktualisierung des Status.
 * **Discord-Beitreten-Button:** Aktiviert oder deaktiviert den Einladungs-Button in der Rich Presence.
@@ -30,6 +30,7 @@ Ein leichtgewichtiges Windows-System-Tray-Tool auf Basis von **.NET 10 (Windows 
 * **Diagnoseprotokoll (app.log):** Aktiviert oder deaktiviert das Schreiben von Diagnoseeinträgen.
 * **Mit Windows starten:** Richtet den Autostart über `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` ein oder entfernt ihn.
 * **Konfigurationsordner öffnen:** Öffnet `%LocalAppData%\420-clan-rpc` im Windows-Explorer.
+* **Konfigurationsdatei öffnen:** Öffnet `%LocalAppData%\420-clan-rpc\config.json` direkt im Standard-Editor (und legt sie bei Bedarf zuerst an).
 * **Protokolldatei öffnen (<Größe>):** Öffnet `app.log` (sofern vorhanden) und zeigt die aktuelle Protokollgröße direkt im Menü an.
 * **Protokolldatei leeren:** Leert `app.log` und löscht ein vorhandenes `app.log.old` nach Sicherheitsabfrage.
 * **Konfiguration zurücksetzen:** Setzt `config.json` nach Rückfrage auf die Standardwerte zurück.
