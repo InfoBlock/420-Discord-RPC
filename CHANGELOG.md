@@ -1,10 +1,10 @@
-## [1.2.6] - 2026-12-07
+## [1.2.7] - 2026-12-08
 
 ### Hinzugefügt
-- **Eigenes Benachrichtigungs-Popup mit Logo** (`LogoToastForm`, `ShowLogoToast()`) ergänzt: Zeigt Meldungen in einem kompakten Popup mit dem Clan-Logo an (`ShowWithoutActivation`, automatisches Schließen und sauberes Dispose in `Cleanup()`).
-- **Backup-Verzeichnis öffnen** (`OpenBackupsFolder()`) im Tray-Menü ergänzt, um `%LocalAppData%\420-clan-rpc\backups` direkt im Explorer zu öffnen.
-- **Erweiterte Statusübersicht** (`BuildStatusSummary()`, `FormatUptime()`, `GetBackoffStatusSummary()`, `GetRollbackBackupSummary()`, `GetLatestConfigBackupSummary()`, `RecordNotice()`) ergänzt: Enthält nun Laufzeit (Uptime), Backoff-Status, Rollback-Backup (`420 Clan.exe.bak`), den neuesten Konfigurations-Backup-Stand sowie die letzte Status- oder Fehlermeldung.
-- **Eingebettetes Clan-Logo für Basis-Icon** (`TryLoadEmbeddedClanLogoIcon()`) ergänzt: Lädt bevorzugt eingebettete `420_clan.ico` / `420_clan.png`-Ressourcen als Basis für Tray-Icon, Status-Badge und Logo-Popup.
+- **Status-Vorlagen-Untermenü** (`StatusPreset`, `StatusPresets`, `ActivePresetName`, `SelectStatusPreset()`, `RebuildPresetSubmenu()`) ergänzt: Verwaltet Status-Vorlagen mit `Name`, `Details` und `State` in `config.json` (inklusive *Standard*, *Convoy / Tour*, *Chill / Lounge* und *AFK*) und ermöglicht den direkten Wechsel im Tray-Menü unter **Status-Vorlage**.
+- **Konfigurations-Backup, Export & Import** (`CreateConfigBackupInternal()`, `BackupConfigFile()`, `ExportConfigFile()`, `ImportConfigFile()`) ergänzt: Erstellt Zeitstempel-Backups in `%LocalAppData%\420-clan-rpc\backups\config-backup-JJJJMMTT-HHmmss.json` und erlaubt das Exportieren sowie Importieren von `config.json`-Dateien inklusive Sicherheitsabfrage und automatischem Vorab-Backup.
+- **Konfigurationsmodell-Synchronisation** (`ApplyConfigModel()`, `BuildConfigModel()`, `NormalizePresets()`) ergänzt: Validiert und normalisiert Vorlagen beim Laden, Speichern, Neuladen und Importieren.
 
 ### Geändert
-- **Tray-Benachrichtigungen** (`ShowTrayNotification()`) aktualisieren vor der Anzeige das Tray-Icon-Badge, protokollieren Hinweise über `RecordNotice()` und nutzen das Logo-Popup.
+- **Konfigurations-Reset** (`ResetConfigToDefaults()`) legt vor dem Zurücksetzen automatisch ein Konfigurations-Backup an.
+- **Statusübersicht** (`BuildStatusSummary()`) um die aktuell gewählte Status-Vorlage (`Aktive Status-Vorlage`) ergänzt.
