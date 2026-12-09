@@ -12,7 +12,7 @@ Ein leichtgewichtiges Windows-System-Tray-Tool auf Basis von **.NET 10 (Windows 
 ## Funktionen
 
 * **Discord Rich Presence:** Zeigt die Clan-Präsenz mit `Details`, `State`, Clan-Asset (`420_clan`), Versionshinweis im `LargeImageText` sowie optionalem **Discord-Beitreten-Button** (`420 Clan beitreten`) an.
-* **Status-Vorlagen (Untermenü):** Verwaltet Vorlagen (`Name`, `Details`, `State`) in `config.json` (u. a. *Standard*, *Convoy / Tour*, *Chill / Lounge* und *AFK*) und erlaubt den direkten Wechsel im Tray-Untermenü **Status-Vorlage**.
+* **Status-Vorlagen & Editor:** Verwaltet Vorlagen (`Name`, `Details`, `State`) in `config.json` (u. a. *Standard*, *Convoy / Tour*, *Chill / Lounge* und *AFK*), erlaubt den schnellen Wechsel im Tray-Untermenü **Status-Vorlage** und bietet einen Dialog zum **Bearbeiten**, **Neuanlegen** sowie **Löschen** zusätzlicher Vorlagen.
 * **Dynamisches Tray-Icon & Logo-Popup:** Lädt bevorzugt eingebettete Clan-Logo-Ressourcen (`420_clan.ico` / `420_clan.png`), zeichnet unten rechts einen farbigen Statuspunkt (`Verbunden` = Grün, `Getrennt` = Rot, `Deaktiviert` = Grau, `Aktualisierung läuft...` = Blau) und zeigt Meldungen in einem kompakten Logo-Popup ohne Fokusverlust an.
 * **Zeitstempel-Modi:** Wechselbar zwischen der Zeit seit Server-Gründung (24. August 2026, 18:58 Uhr MESZ) und der aktuellen Sitzungsdauer.
 * **Smart-RPC-Reconnect-Backoff:** Bei Verbindungsabbrüchen oder Fehlern wird automatisch mit gestaffelten Intervallen (`15s`, `30s`, `60s`, `120s`) neu verbunden, während im verbundenen Zustand regelmäßig (`30s`) aktualisiert wird.
@@ -20,7 +20,7 @@ Ein leichtgewichtiges Windows-System-Tray-Tool auf Basis von **.NET 10 (Windows 
 * **Automatische & manuelle Updates:** Prüft beim Start und stündlich auf neue GitHub-Releases (`InfoBlock/420-discord-rpc`). Bei deaktivierten Auto-Updates erscheint ein direkter Hinweis im Menü (`Update verfügbar (<Tag>) – Jetzt installieren`), um das Update bei Bedarf gezielt anzustoßen.
 * **Pre-Releases & Rollback-Backup:** Berücksichtigt optional Vorabversionen über **Pre-Releases einschließen**, legt vor Updates eine Sicherung `420 Clan.exe.bak` im Programmverzeichnis an und erlaubt das Wiederherstellen über **Vorherige Version wiederherstellen (Rollback)**.
 * **Rate-Limit-Schutz:** Erkennt GitHub-API-Rate-Limits (`429` bzw. `403` mit `X-RateLimit-Remaining: 0` / `Retry-After`) und pausiert weitere Anfragen bis zum Reset-Zeitpunkt.
-* **Konfiguration, Live-Reload, Backup & Export/Import:** Speichert Einstellungen in `%LocalAppData%\420-clan-rpc\config.json`, überwacht Änderungen automatisch per `FileSystemWatcher` (mit Entprellung) und bietet **Konfiguration neu laden**, Zeitstempel-Backups in `backups\`, **Konfiguration exportieren...**, **Konfiguration importieren...** (inklusive automatischem Sicherheits-Backup), Zugriff auf Ordner/`config.json`, Zurücksetzen auf Standardwerte sowie eine erweiterte Statusübersicht in die Zwischenablage.
+* **Konfiguration, Live-Reload, Backup-Retention & Export/Import:** Speichert Einstellungen in `%LocalAppData%\420-clan-rpc\config.json`, überwacht Änderungen automatisch per `FileSystemWatcher` (mit Entprellung), begrenzt Zeitstempel-Backups in `backups\` automatisch auf die neuesten **15** Sicherungen und bietet **Konfiguration neu laden**, **Konfiguration exportieren...**, **Konfiguration importieren...** (inklusive automatischem Sicherheits-Backup), Zugriff auf Ordner/`config.json`, Zurücksetzen auf Standardwerte sowie eine erweiterte Statusübersicht in die Zwischenablage.
 * **Diagnoseprotokoll (`app.log`):** Optionales Logging mit automatischer Rotation ab **1 MB** nach `app.log.old`, direktem **Protokolldatei öffnen** inklusive Größenanzeige im Menü sowie **Protokolldatei leeren** (inklusive Backup).
 
 ## Tray-Menü im Überblick
@@ -29,7 +29,7 @@ Ein leichtgewichtiges Windows-System-Tray-Tool auf Basis von **.NET 10 (Windows 
 * **Programmiert von InfoBlock / 420 Clan Discord öffnen / Release-Notes öffnen:** Öffnet das GitHub-Profil, den Discord-Invite oder die GitHub-Release-Seite zur aktuellen Version im Standardbrowser.
 * **Rich Presence aktivieren / deaktivieren:** Schaltet die Discord-Präsenz ein oder aus und speichert den Zustand in `config.json`.
 * **Presence aktualisieren:** Erzwingt einen frischen Verbindungsaufbau bzw. eine Aktualisierung des Status.
-* **Status-Vorlage:** Untermenü zum Auswählen und Umschalten der in `config.json` hinterlegten Status-Vorlagen.
+* **Status-Vorlage:** Untermenü zum Umschalten der Vorlagen sowie für **Aktuelle Vorlage bearbeiten...** und **Neue Vorlage anlegen...**.
 * **Discord-Beitreten-Button:** Aktiviert oder deaktiviert den Einladungs-Button in der Rich Presence.
 * **Sitzungsdauer anzeigen:** Schaltet zwischen Sitzungsdauer und Server-Alter um.
 * **Automatische Updates:** Steuert, ob neue Releases automatisch heruntergeladen und installiert werden.
@@ -40,12 +40,12 @@ Ein leichtgewichtiges Windows-System-Tray-Tool auf Basis von **.NET 10 (Windows 
 * **Backup-Verzeichnis öffnen:** Öffnet `%LocalAppData%\420-clan-rpc\backups` im Windows-Explorer.
 * **Konfigurationsdatei öffnen:** Öffnet `%LocalAppData%\420-clan-rpc\config.json` direkt im Standard-Editor (und legt sie bei Bedarf zuerst an).
 * **Konfiguration neu laden:** Liest `config.json` manuell neu ein und wendet Änderungen sofort an (zusätzlich zum automatischen `FileSystemWatcher`).
-* **Konfiguration sichern (Backup):** Legt ein Zeitstempel-Backup der Konfiguration unter `%LocalAppData%\420-clan-rpc\backups` an.
+* **Konfiguration sichern (Backup):** Legt ein Zeitstempel-Backup der Konfiguration unter `%LocalAppData%\420-clan-rpc\backups` an und wendet das Retention-Limit (max. 15 Backups) an.
 * **Konfiguration exportieren... / Konfiguration importieren...:** Exportiert die Konfiguration als JSON-Datei oder importiert eine bestehende JSON-Datei nach Bestätigung und vorherigem Sicherheits-Backup.
 * **Protokolldatei öffnen (<Größe>):** Öffnet `app.log` (sofern vorhanden) und zeigt die aktuelle Protokollgröße direkt im Menü an.
 * **Protokolldatei leeren:** Leert `app.log` und löscht ein vorhandenes `app.log.old` nach Sicherheitsabfrage.
 * **Konfiguration zurücksetzen:** Legt zuvor ein Backup an und setzt `config.json` nach Rückfrage auf die Standardwerte zurück.
-* **Statusübersicht kopieren:** Kopiert einen ausführlichen Statusbericht (inklusive Laufzeit, Backoff-Status, aktiver Status-Vorlage, Rollback-Backup, neuestem Konfig-Backup und letzter Meldung) in die Zwischenablage.
+* **Statusübersicht kopieren:** Kopiert einen ausführlichen Statusbericht (inklusive Laufzeit, Backoff-Status, aktiver Status-Vorlage, Rollback-Backup, neuestem Konfig-Backup inklusive Retention-Zähler und letzter Meldung) in die Zwischenablage.
 * **Nach Updates suchen / Update verfügbar (<Tag>) – Jetzt installieren:** Startet die Update-Prüfung oder installiert ein bereitstehendes Update.
 * **Vorherige Version wiederherstellen (Rollback):** Stellt die gesicherte `420 Clan.exe.bak` nach Bestätigung wieder her und startet die Anwendung neu (sichtbar, wenn ein Backup vorhanden ist).
 * **Beenden:** Schließt aktive Hinweise, löscht die Presence sauber, gibt Ressourcen frei und beendet das Programm.
